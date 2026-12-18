@@ -2,23 +2,22 @@
 
 # AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning
 
-### Accepted for Oral Presentation & Publication at **RAAI 2026**
+### Accepted for Oral Presentation at **RAAI 2026**
 **2026 6th International Conference on Robotics, Automation, and Artificial Intelligence &nbsp;&middot;&nbsp; December 18–20, 2026 &nbsp;&middot;&nbsp; Singapore**
 
-*Published in RAAI 2026 Conference Proceedings — Archived in **IEEE Xplore** & Indexed by **Ei Compendex** and **Scopus***
-
-[**Shashank Dev**](https://github.com/sciencebanda09)  
+[**Shashank Dev**](https://orcid.org/0009-0008-7568-4036) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)  
 Independent Researcher, Patna, Bihar, India &nbsp;|&nbsp; `coderperson043@gmail.com`
 
 [![Paper PDF](https://img.shields.io/badge/Paper-Download_PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/AEGIS-X_RAAI2026_paper.pdf)
-[![Acceptance](https://img.shields.io/badge/RAAI_2026_(ID:_SG148)-Oral_&_IEEE_Xplore-00629B?style=for-the-badge)](assets/raai2026_acceptance_letter.png)
+[![Acceptance](https://img.shields.io/badge/RAAI_2026_(ID:_SG148)-Accepted_(Oral)-00629B?style=for-the-badge)](assets/raai2026_acceptance_letter.png)
 [![Peer Review](https://img.shields.io/badge/Official_Review-Publish_Unaltered-2ea44f?style=for-the-badge)](assets/raai2026_review_p1.png)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)
 
 </div>
 
 ---
 
-> **Conference Selection & Official Review:** Accepted at **RAAI 2026** (**Paper ID: SG148**) for **Oral Presentation and Publication** in the RAAI 2026 Conference Proceedings (**IEEE Xplore**, **Ei Compendex**, **Scopus**).  
+> **Conference Selection & Official Review:** Accepted at **RAAI 2026** (**Paper ID: SG148**) for **Oral Presentation & Publication** following Technical Committee peer review.  
 > **Reviewer Recommendation:** ***Publish Unaltered*** (*Match to Conference Topic: **Excellent**; Originality, Innovation, Technical Merit, Applicability, Presentation & English: **Very Good***).
 >
 > *Note: This repository hosts the accepted paper, official acceptance & review records, architecture summary, and citation metadata only (no source code is distributed here).*
@@ -29,7 +28,7 @@ Independent Researcher, Patna, Bihar, India &nbsp;|&nbsp; `coderperson043@gmail.
       <a href="assets/raai2026_acceptance_letter.png">
         <img src="assets/raai2026_acceptance_letter.png" alt="RAAI 2026 Official Acceptance Letter (Paper ID: SG148)" width="100%">
       </a>
-      <br><sub><b>Official Acceptance Letter (SG148)</b><br>Oral Presentation &amp; IEEE Xplore Publication</sub>
+      <br><sub><b>Official Acceptance Letter (SG148)</b><br>Accepted for Oral Presentation at RAAI 2026</sub>
     </td>
     <td align="center" width="33.3%">
       <a href="assets/raai2026_review_p1.png">
@@ -172,10 +171,10 @@ If you reference this work in your research, please cite:
   booktitle = {Proceedings of the 2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI)},
   address   = {Singapore},
   year      = {2026},
-  note      = {Paper ID: SG148. Archived in IEEE Xplore}
+  note      = {Accepted at RAAI 2026 (Paper ID: SG148; Official Review: Publish Unaltered)}
 }
 ```
 
 ## Contact
 
-For questions or correspondence regarding the paper, please reach out to **Shashank Dev** (`coderperson043@gmail.com`).
+For questions or correspondence regarding the paper, please reach out to **Shashank Dev** (`coderperson043@gmail.com` · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).

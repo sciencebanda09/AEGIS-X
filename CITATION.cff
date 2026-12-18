@@ -7,6 +7,7 @@ authors:
     given-names: "Shashank"
     affiliation: "Independent Researcher, Patna, Bihar, India"
     email: "coderperson043@gmail.com"
+    orcid: "https://orcid.org/0009-0008-7568-4036"
 preferred-citation:
   type: conference-paper
   title: "AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning"
@@ -14,6 +15,7 @@ preferred-citation:
     - family-names: "Dev"
       given-names: "Shashank"
       affiliation: "Independent Researcher, Patna, Bihar, India"
+      orcid: "https://orcid.org/0009-0008-7568-4036"
   collection-title: "Proceedings of the 2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI 2026)"
   conference:
     name: "2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI 2026)"
