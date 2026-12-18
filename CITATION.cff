@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference this paper, please cite it as below."
+title: "AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning"
+type: software
+authors:
+  - family-names: "Dev"
+    given-names: "Shashank"
+    affiliation: "Independent Researcher, Patna, Bihar, India"
+    email: "coderperson043@gmail.com"
+preferred-citation:
+  type: conference-paper
+  title: "AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning"
+  authors:
+    - family-names: "Dev"
+      given-names: "Shashank"
+      affiliation: "Independent Researcher, Patna, Bihar, India"
+  collection-title: "Proceedings of the 2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI 2026)"
+  conference:
+    name: "2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI 2026)"
+    city: "Singapore"
+  year: 2026
