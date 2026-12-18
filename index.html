@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense</title>
+  <meta name="description" content="AEGIS-X integrates 4-mode adaptive IMM tracking, physics-based engagement, an 18-term Hungarian allocator with pure-NumPy consequence-aware learning (ACPL), a <2 ms fail-closed safety gate, and a hash-chained HMAC audit trail.">
+
+  <!-- Google Scholar Highwire Press Metadata -->
+  <meta name="citation_title" content="AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning">
+  <meta name="citation_author" content="Dev, Shashank">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_conference_title" content="2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI)">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://sciencebanda09.github.io/AEGIS-X/paper/AEGIS-X_RAAI2026_paper.pdf">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --accent-soft: #eff6ff;
+      --crimson: #b31b1b;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #111827;
+      color: #f9fafb;
+      font-size: 0.82rem;
+      padding: 0.55rem 1.25rem;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .topbar span.tag {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      margin-right: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.5rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .venue-pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 0.3rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      line-height: 1.24;
+      font-weight: 700;
+      margin: 0 0 1.15rem;
+      color: #0b1324;
+    }
+    .authors {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+    .authors a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .authors a:hover { text-decoration: underline; }
+    .affiliations {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .btn-primary:hover { border-color: #991b1b; background: #991b1b; }
+    .btn-dark {
+      background: #1f2937;
+      border-color: #1f2937;
+      color: #fff;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.025);
+    }
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 0.9rem;
+      color: #0b1324;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .abstract-text {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.06rem;
+      text-align: justify;
+      color: #1f2937;
+      margin: 0;
+    }
+    figure { margin: 0; }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    tr.highlight td {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    ul.highlights {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    ul.highlights li {
+      margin-bottom: 0.65rem;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 780px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    pre.bibtex {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .bib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .bib-header h2 {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 720px) {
+      section { padding: 1.25rem; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .pdf-frame { height: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="tag">Open Access e-Print</span>
+    RAAI 2026 &mdash; 6th International Conference on Robotics, Automation, and Artificial Intelligence (Singapore)
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="venue-pill">Accepted for Oral Presentation at RAAI 2026 (Paper ID: SG148 &middot; Official Review: Publish Unaltered)</div>
+      <h1>AEGIS-X: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning</h1>
+      <div class="authors">
+        <a href="https://orcid.org/0009-0008-7568-4036" target="_blank" rel="noopener">Shashank Dev</a>
+      </div>
+      <div class="affiliations">
+        Independent Researcher &middot; Patna, Bihar, India &middot; <code>coderperson043@gmail.com</code>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="paper/AEGIS-X_RAAI2026_paper.pdf" target="_blank" rel="noopener">
+          &#128196; Download Paper (PDF)
+        </a>
+        <a class="btn btn-dark" href="https://github.com/sciencebanda09/AEGIS-X" target="_blank" rel="noopener">
+          &#128187; GitHub Repository
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=eY7K5-sAAAAJ" target="_blank" rel="noopener">
+          &#127891; Google Scholar
+        </a>
+        <a class="btn" href="https://orcid.org/0009-0008-7568-4036" target="_blank" rel="noopener">
+          &#127380; ORCID
+        </a>
+        <button class="btn" onclick="copyBibtex()" id="copyBtn">
+          &#128203; Copy BibTeX
+        </button>
+      </div>
+    </header>
+
+    <section>
+      <figure>
+        <img src="assets/aegis_x_operator_ui.png" alt="AEGIS-X Tactical Operator View">
+        <figcaption>
+          <strong>AEGIS-X Tactical Operator View:</strong> Multi-sensor fused tracks, threat queue with time-to-impact and risk scores, prospective kill probability (P<sub>k</sub>) and interceptor allocation rationale, ROE state, electronic warfare status, and auditable decision stream.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Abstract</h2>
+      <p class="abstract-text">
+        Counter-drone research usually treats tracking, interceptor allocation, and safety as separate problems, which leaves operators without an auditable, end-to-end record of why an engagement was ordered. <strong>AEGIS-X</strong> is an air-gapped, NumPy/SciPy decision-support engine that integrates the whole chain behind one validated data contract. It combines an <strong>Interacting Multiple Model (IMM) Kalman tracker</strong> with four motion models, per-track Dirichlet adaptation, and innovation-driven process noise; a <strong>physics-based kill-probability model</strong>; a <strong>global Hungarian assignment</strong> whose fully itemised 18-term cost matrix includes a learned consequence penalty from a NumPy advisor (<strong>ACPL</strong>) with a hand-derived GRU/double-DQN training branch; a <strong>rules-of-engagement (ROE) filter</strong> and a <strong>fail-closed safety gate</strong> (kill switch, geofence, ROE); and a <strong>hash-chained, HMAC-signed audit log</strong> that makes every decision tamper-evident. The software is covered by <strong>471 automated tests</strong> (<strong>469 pass</strong>; 2 hardware-only tests are skipped). In simulation over eight seeds the system achieves a <strong>mean success rate of 94.6%</strong> (95% interval &plusmn;3.4 points) with an untrained advisor, and in a controlled experiment the advisor's penalty learns a synthetic consequence signal (held-out correlation <strong>0.11 to 0.94</strong>). The simulation is a functional demonstration without baselines or ablations, and we state explicitly which components are validated and which remain future work.
+      </p>
+    </section>
+
+    <section>
+      <h2>Core Contributions</h2>
+      <ul class="highlights">
+        <li><strong>Contract-First Four-Layer Architecture:</strong> Isolates <code>Engine</code>, <code>Gateway</code>, <code>Simulation</code>, and <code>Interfaces</code> behind one validated schema boundary (<code>SensorTrack</code>, <code>EngagementDecision</code>, <code>SystemStatus</code>) in an air-gapped Python/NumPy/SciPy runtime.</li>
+        <li><strong>Numerically Hardened 4-Model IMM Tracker:</strong> Fuses CV, CA, CT, and Singer (&alpha; = 0.4) motion models with online per-track Dirichlet transition adaptation, innovation-driven process noise, Joseph-form symmetrised covariance updates, and a 3-hit confirmation gate.</li>
+        <li><strong>ACPL (Adaptive Consequence-Penalised Learning):</strong> Pure-NumPy advisor (hand-derived GRU backward pass, double-DQN targets with Polyak averaging, smooth HER, and curriculum manager) injecting a bounded, uncertainty-aware penalty &pi; into an exact 18-term Hungarian cost matrix.</li>
+        <li><strong>Fail-Closed Safety &amp; Cryptographic Accountability:</strong> Ordered &lt; 2 ms safety gate (<code>Kill Switch &rarr; Geofence &rarr; ROE</code>), separate-process watchdog, HMAC-authenticated operator commands, and SHA-256 hash-chained + HMAC-signed audit log.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Validation &amp; Quantitative Results</h2>
+      <div class="grid-2">
+        <div>
+          <strong>8-Seed Simulation Outcomes (800 Ticks, Untrained Advisor)</strong>
+          <table>
+            <thead>
+              <tr><th>Seed</th><th>Kills</th><th>Misses</th><th>Breaches</th><th>Success</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>64</td><td>5</td><td>0</td><td>92.8%</td></tr>
+              <tr><td>1</td><td>67</td><td>4</td><td>0</td><td>94.4%</td></tr>
+              <tr><td>2</td><td>63</td><td>1</td><td>2</td><td>95.5%</td></tr>
+              <tr><td>3</td><td>66</td><td>4</td><td>2</td><td>91.7%</td></tr>
+              <tr><td>4</td><td>65</td><td>0</td><td>0</td><td>100.0%</td></tr>
+              <tr><td>5</td><td>73</td><td>2</td><td>2</td><td>94.8%</td></tr>
+              <tr><td>6</td><td>69</td><td>0</td><td>0</td><td>100.0%</td></tr>
+              <tr><td>7</td><td>57</td><td>7</td><td>1</td><td>87.7%</td></tr>
+              <tr class="highlight"><td>Pooled / Mean</td><td>524</td><td>23</td><td>7</td><td>94.6% (&plusmn;3.4%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <strong>ACPL Controlled Learning Check (600 Held-Out States, 5 Seeds)</strong>
+          <table>
+            <thead>
+              <tr><th>Experiences</th><th>Updates</th><th>Pearson r</th><th>Spearman &rho;</th><th>MSE</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 (untrained)</td><td>0</td><td>0.11 &plusmn; 0.08</td><td>0.12 &plusmn; 0.07</td><td>0.078 &plusmn; 0.020</td></tr>
+              <tr><td>2,000</td><td>399</td><td>0.55 &plusmn; 0.07</td><td>0.55 &plusmn; 0.07</td><td>0.028 &plusmn; 0.008</td></tr>
+              <tr><td>5,000</td><td>999</td><td>0.80 &plusmn; 0.04</td><td>0.81 &plusmn; 0.04</td><td>0.013 &plusmn; 0.003</td></tr>
+              <tr><td>10,000</td><td>1,999</td><td>0.89 &plusmn; 0.03</td><td>0.90 &plusmn; 0.03</td><td>0.008 &plusmn; 0.001</td></tr>
+              <tr class="highlight"><td>20,000</td><td>3,999</td><td>0.94 &plusmn; 0.01</td><td>0.95 &plusmn; 0.01</td><td>0.004 &plusmn; 0.001</td></tr>
+              <tr><td colspan="4"><em>Constant (mean) predictor</em></td><td><em>0.032</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>RAAI 2026 Official Acceptance &amp; Peer Review</h2>
+      <div class="grid-3">
+        <figure>
+          <a href="assets/raai2026_acceptance_letter.png" target="_blank" rel="noopener">
+            <img src="assets/raai2026_acceptance_letter.png" alt="RAAI 2026 Acceptance Letter (SG148)">
+          </a>
+          <figcaption><strong>Acceptance Letter (SG148)</strong><br>Oral Presentation at RAAI 2026</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/raai2026_review_p1.png" target="_blank" rel="noopener">
+            <img src="assets/raai2026_review_p1.png" alt="RAAI 2026 Review Form Page 1">
+          </a>
+          <figcaption><strong>Official Review (Page 1)</strong><br>Overall: <em>Publish Unaltered</em></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/raai2026_review_p2.png" target="_blank" rel="noopener">
+            <img src="assets/raai2026_review_p2.png" alt="RAAI 2026 Review Form Page 2">
+          </a>
+          <figcaption><strong>Official Review (Page 2)</strong><br>Technical Committee Comments</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Full Paper</h2>
+      <iframe class="pdf-frame" src="paper/AEGIS-X_RAAI2026_paper.pdf" title="AEGIS-X Paper PDF"></iframe>
+    </section>
+
+    <section id="citation">
+      <div class="bib-header">
+        <h2>BibTeX Citation</h2>
+        <button class="btn" onclick="copyBibtex()">Copy</button>
+      </div>
+      <pre class="bibtex" id="bibtexBlock">@inproceedings{dev2026aegisx,
+  title     = {{AEGIS-X}: An Integrated, Auditable Decision Engine for Counter-Drone Defense Combining Multi-Model Tracking, Physics-Based Engagement, and Consequence-Aware Learning},
+  author    = {Dev, Shashank},
+  booktitle = {Proceedings of the 2026 6th International Conference on Robotics, Automation, and Artificial Intelligence (RAAI)},
+  address   = {Singapore},
+  year      = {2026},
+  note      = {Accepted at RAAI 2026 (Paper ID: SG148; Official Review: Publish Unaltered)}
+}</pre>
+    </section>
+
+    <footer>
+      Correspondence: <strong>Shashank Dev</strong> (<a href="mailto:coderperson043@gmail.com">coderperson043@gmail.com</a>) &middot; Paper-only repository (no source code distributed).
+    </footer>
+  </div>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById('bibtexBlock').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const prev = btn.innerHTML;
+        btn.innerHTML = '&#9989; Copied BibTeX!';
+        setTimeout(() => { btn.innerHTML = prev; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -8,9 +8,11 @@
 [**Shashank Dev**](https://orcid.org/0009-0008-7568-4036) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)  
 Independent Researcher, Patna, Bihar, India &nbsp;|&nbsp; `coderperson043@gmail.com`
 
+[![Project Page](https://img.shields.io/badge/Project_Page-Live_Paper_View-0f4c81?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sciencebanda09.github.io/AEGIS-X/)
 [![Paper PDF](https://img.shields.io/badge/Paper-Download_PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/AEGIS-X_RAAI2026_paper.pdf)
 [![Acceptance](https://img.shields.io/badge/RAAI_2026_(ID:_SG148)-Accepted_(Oral)-00629B?style=for-the-badge)](assets/raai2026_acceptance_letter.png)
 [![Peer Review](https://img.shields.io/badge/Official_Review-Publish_Unaltered-2ea44f?style=for-the-badge)](assets/raai2026_review_p1.png)
+[![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profile-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=eY7K5-sAAAAJ)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--7568--4036-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0008-7568-4036)
 
 </div>
@@ -177,4 +179,4 @@ If you reference this work in your research, please cite:
 
 ## Contact
 
-For questions or correspondence regarding the paper, please reach out to **Shashank Dev** (`coderperson043@gmail.com` · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).
+For questions or correspondence regarding the paper, please reach out to **Shashank Dev** (`coderperson043@gmail.com` · [Google Scholar](https://scholar.google.com/citations?user=eY7K5-sAAAAJ) · [ORCID: 0009-0008-7568-4036](https://orcid.org/0009-0008-7568-4036)).
